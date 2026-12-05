@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#233234">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>Berkas Pribadi Offline</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="rabbit-192.png">
+<link rel="stylesheet" href="style.css">
+<script src="core.js" defer></script>
+<script src="offline.js" defer></script>
+</head>
+<body>
+<header><p>Arsip di perangkat</p><h1>Berkas Pribadi Offline</h1></header>
+<main>
+<p id="status" class="status" role="status">Membuka penyimpanan…</p>
+<div class="toolbar">
+  <button id="import" class="primary">Impor paket</button>
+  <button id="lock" hidden>Kunci arsip</button>
+  <button id="install" class="secondary" hidden>Pasang aplikasi</button>
+  <button id="connect">Atur link arsip online</button>
+  <a id="cloud-link" class="button" target="_blank" rel="noopener" hidden>Arsip online ↗</a>
+</div>
+<input id="files" type="file" accept=".berkas,application/octet-stream" multiple hidden>
+<section id="welcome" class="card" hidden>
+  <h2>Ambil berkas untuk offline</h2>
+  <p>Di arsip online, pilih <strong>Simpan offline</strong> pada berkas. Lalu impor paket <strong>.berkas</strong> yang diunduh lewat tombol di atas.</p>
+  <p class="hint">Setelah impor selesai, file bisa dibuka di perangkat ini dengan master password yang sama.</p>
+</section>
+<section id="unlock" class="card" hidden>
+  <h2>Buka salinan offline</h2>
+  <form id="unlock-form">
+    <label>Master password<input id="password" type="password" required maxlength="256" autocomplete="current-password"></label>
+    <button class="primary" type="submit">Buka arsip</button>
+  </form>
+</section>
+<section id="archive" hidden>
+  <label class="search">Cari berkas atau folder<input id="query" type="search" maxlength="250" placeholder="Contoh: STR atau Dokumen kerja" autocomplete="off"></label>
+  <div class="heading"><h2>Berkas offline</h2><span id="count" class="meta"></span></div>
+  <div id="list"></div>
+</section>
+<dialog id="dialog" class="dialog"><h2 id="dialog-title"></h2><div id="dialog-body"></div></dialog>
+</main>
+</body>
+</html>
