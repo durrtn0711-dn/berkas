@@ -1,7 +1,6 @@
 'use strict';
 const Vault = (() => {
   const LIMIT = 8 * 1024 * 1024;
-  const PACKAGE_LIMIT = Math.ceil((LIMIT + 16) / 3) * 4 + 16000;
   const ITERATIONS = 600000;
   const encoder = new TextEncoder();
   const decoder = new TextDecoder('utf-8', {fatal:true});
@@ -32,13 +31,6 @@ const Vault = (() => {
   function validHeader(h) {
     return !!h && h.v === 1 && typeof h.id === 'string' && uuid.test(h.id) && validB64(h.salt,24) &&
       h.salt.length === 24 && unb64(h.salt).length === 16 && validEnvelope(h.proof,256);
-  }
-  function verifyPacket(p) {
-    if (!p || p.format !== 'berkas-pribadi-1' || !validHeader(p.vault) ||
-      typeof p.item !== 'string' || !uuid.test(p.item) ||
-      !validEnvelope(p.meta,3072) || !validEnvelope(p.location,8192) ||
-      !validEnvelope(p.content,Math.ceil((LIMIT+16)/3)*4)) throw new Error('Paket offline tidak valid.');
-    return p;
   }
   function random(size) { return crypto.getRandomValues(new Uint8Array(size)); }
   function aad(vault,item,part) { return encoder.encode(['berkas-pribadi-1',vault.id,item,part].join('|')); }
@@ -88,10 +80,5 @@ const Vault = (() => {
       !Number.isFinite(result.date)) throw new Error('Data berkas tidak valid.');
     return result;
   }
-  async function readPackage(file) {
-    if (!file || !file.size || file.size > PACKAGE_LIMIT) throw new Error('Ukuran paket tidak valid.');
-    return verifyPacket(JSON.parse(await file.text()));
-  }
-  return {LIMIT, PACKAGE_LIMIT, create, unlock, seal, open, sealText, openText, mimeFor, normalizeName,
-    readMeta, readPackage, validHeader, verifyPacket};
+  return {LIMIT, create, unlock, seal, open, sealText, mimeFor, normalizeName, readMeta, validHeader, validEnvelope};
 })();

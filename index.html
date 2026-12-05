@@ -4,44 +4,82 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#233234">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'">
-<title>Berkas Pribadi Offline</title>
-<link rel="manifest" href="manifest.webmanifest">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://accounts.google.com/gsi/client; style-src 'self' https://accounts.google.com/gsi/style; img-src 'self' blob:; connect-src 'self' https://www.googleapis.com https://accounts.google.com https://oauth2.googleapis.com; frame-src https://accounts.google.com; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="rabbit-192.png">
+<link rel="apple-touch-icon" href="rabbit-192.png">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="style.css">
-<script src="core.js" defer></script>
-<script src="offline.js" defer></script>
+<title>Berkas Pribadi</title>
+
 </head>
 <body>
-<header><p>Arsip di perangkat</p><h1>Berkas Pribadi Offline</h1></header>
+<header class="bar" hidden id="bar">
+  <div class="bar-inner"><div class="brand"><img src="rabbit-192.png" width="44" height="44" alt=""><strong>Berkas Pribadi</strong></div>
+  <div class="actions"><button id="change-account">Ganti akun</button><button id="refresh">Muat ulang</button><button id="lock">Kunci arsip</button></div></div>
+</header>
 <main>
-<p id="status" class="status" role="status">Membuka penyimpanan…</p>
-<div class="toolbar">
-  <button id="import" class="primary">Impor paket</button>
-  <button id="lock" hidden>Kunci arsip</button>
-  <button id="install" class="secondary" hidden>Pasang aplikasi</button>
-  <button id="connect">Atur link arsip online</button>
-  <a id="cloud-link" class="button" target="_blank" rel="noopener" hidden>Arsip online ↗</a>
-</div>
-<input id="files" type="file" accept=".berkas,application/octet-stream" multiple hidden>
-<section id="welcome" class="card" hidden>
-  <h2>Ambil berkas untuk offline</h2>
-  <p>Di arsip online, pilih <strong>Simpan offline</strong> pada berkas. Lalu impor paket <strong>.berkas</strong> yang diunduh lewat tombol di atas.</p>
-  <p class="hint">Setelah impor selesai, file bisa dibuka di perangkat ini dengan master password yang sama.</p>
-</section>
-<section id="unlock" class="card" hidden>
-  <h2>Buka salinan offline</h2>
-  <form id="unlock-form">
-    <label>Master password<input id="password" type="password" required maxlength="256" autocomplete="current-password"></label>
-    <button class="primary" type="submit">Buka arsip</button>
-  </form>
-</section>
-<section id="archive" hidden>
-  <label class="search">Cari berkas atau folder<input id="query" type="search" maxlength="250" placeholder="Contoh: STR atau Dokumen kerja" autocomplete="off"></label>
-  <div class="heading"><h2>Berkas offline</h2><span id="count" class="meta"></span></div>
-  <div id="list"></div>
-</section>
-<dialog id="dialog" class="dialog"><h2 id="dialog-title"></h2><div id="dialog-body"></div></dialog>
+  <div id="welcome" class="welcome">
+    <section class="cover" aria-labelledby="welcome-title">
+      <img src="rabbit-192.png" width="192" height="192" alt="">
+      <h1 id="welcome-title">Berkas Pribadi</h1>
+      <p>Arsip dokumen di Google Drive.</p>
+    </section>
+    <section class="access">
+      <div id="google-access">
+        <h2>Hubungkan Google Drive</h2>
+        <p class="hint">Masuk dengan salah satu akun Google yang diberi akses.</p>
+        <details id="drive-settings">
+          <summary>Pengaturan Drive</summary>
+          <label>Client ID Google<input id="client-id" type="text" spellcheck="false" autocomplete="off"></label>
+          <label>ID folder Drive<input id="root-id" type="text" spellcheck="false" autocomplete="off"></label>
+        </details>
+        <button type="button" id="connect-google" class="primary">Masuk dengan Google</button>
+      </div>
+      <div id="auth" hidden>
+        <h2 id="auth-title">Buka arsip</h2>
+        <p id="profile" class="account"></p>
+        <form id="auth-form">
+          <div id="setup-fields" hidden>
+            <label>Email Google kedua<input id="second-email" type="email" autocomplete="off"></label>
+            <label class="checkbox-row"><input id="second-write" type="checkbox"> Izinkan akun kedua untuk unggah dan membuat folder</label>
+            <details id="migration">
+              <summary>Pakai arsip dari versi sebelumnya</summary>
+              <label>Pengaturan VAULT_HEADER lama<textarea id="vault-header" maxlength="2048" spellcheck="false" placeholder="Tempel nilai VAULT_HEADER di sini"></textarea></label>
+            </details>
+          </div>
+          <label for="password">Master password</label>
+          <div class="password-wrap">
+            <input id="password" type="password" maxlength="256" required>
+            <button type="button" id="show-password" aria-controls="password confirm-password" aria-pressed="false">Lihat</button>
+          </div>
+          <label id="confirm-label" hidden>Ulangi master password<input id="confirm-password" type="password" maxlength="256"></label>
+          <p id="setup-hint" class="hint" hidden>Gunakan minimal 14 karakter. Simpan frasa ini untuk membuka berkasmu nanti.</p>
+          <button id="auth-submit" type="submit" class="primary">Buka arsip</button>
+        </form>
+      </div>
+      <p id="auth-status" class="status" role="status"></p>
+      <div class="access-actions">
+        <button type="button" id="change-locked" hidden>Ganti akun</button>
+        <button type="button" id="install-app">Pasang aplikasi</button>
+      </div>
+      <p id="install-help" class="hint" hidden>Di Chrome Android, ketuk ⋮ lalu pilih Instal aplikasi atau Tambahkan ke layar utama → Instal.</p>
+    </section>
+  </div>
+  <section id="vault" hidden>
+    <label class="search">Cari dari semua folder<input id="query" type="search" maxlength="250" placeholder="Nama berkas atau folder…" autocomplete="off"></label>
+    <nav id="crumb" class="crumb" aria-label="Lokasi folder"></nav>
+    <div class="heading"><h2 id="folder-title">Semua folder</h2>
+      <div class="actions"><button id="zip-folder" hidden>Unduh folder ZIP</button><button id="new-folder" class="secondary">+ Folder baru</button><button id="upload" class="primary">+ Unggah berkas</button></div>
+    </div>
+    <p id="status" class="status" role="status"></p>
+    <div id="folders"></div><div id="files"></div>
+  </section>
+  <dialog id="dialog" class="dialog" aria-labelledby="dialog-title"><h2 id="dialog-title"></h2><div id="dialog-body"></div></dialog>
 </main>
+<script src="https://accounts.google.com/gsi/client" async></script>
+<script src="core.js" defer></script>
+<script src="drive.js" defer></script>
+<script src="app.js" defer></script>
 </body>
 </html>

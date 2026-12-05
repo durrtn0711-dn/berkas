@@ -40,3 +40,60 @@ label{display:grid;gap:5px;font-weight:650;margin-bottom:10px}
 .preview-image{max-width:100%;max-height:45vh;display:block;margin:10px auto}
 #cloud-link{overflow-wrap:anywhere}
 @media(max-width:550px){.item{align-items:flex-start;flex-direction:column}.heading .actions{width:100%}}
+
+:root{--paper:#fbfcfc;--muted:#466164}
+body{min-height:100vh;background:radial-gradient(ellipse at 20% 8%,#fafcfc 0,transparent 49%),var(--ice)}
+main{padding-top:40px}
+.welcome{display:grid;grid-template-columns:1fr 1fr;margin:clamp(12px,6vh,62px) auto 0;max-width:840px;border-radius:27px;overflow:hidden;background:white;border:1px solid var(--line);box-shadow:0 24px 72px #2332341c}
+.cover{display:flex;min-height:420px;flex-direction:column;align-items:center;justify-content:center;padding:28px;text-align:center;background:var(--dark);color:white;border-bottom:5px solid var(--coral)}
+.cover img{width:154px;height:154px;object-fit:contain;margin:0 auto 18px}
+.cover h1{font-family:Georgia,serif;font-size:clamp(2rem,4vw,3rem);font-weight:500;line-height:1.05;letter-spacing:-.04em}
+.cover p{font-size:.94rem;color:#dae6e8;margin:13px 0 0}
+.access{padding:clamp(25px,5vw,58px);align-self:center;min-width:0}
+.access h2{font-size:1.55rem;letter-spacing:-.035em}
+.access .account{overflow-wrap:anywhere;border-bottom:1px solid var(--line);margin:6px 0 21px;padding-bottom:15px;color:var(--muted);font-size:.91rem}
+.access label{font-size:.9rem}
+.access #auth-submit{width:100%;margin-top:8px}
+.password-wrap{display:flex;position:relative;margin-bottom:10px}
+.password-wrap input{padding-right:76px}
+.password-wrap button{position:absolute;right:5px;top:5px;bottom:5px;min-height:0;padding:0 10px;border:0;background:#eaf0f1;font-size:.83rem}
+.status:empty{display:none}
+.access .status{margin:14px 0 0}
+.bar{padding:8px 20px;border-bottom:3px solid var(--coral)}
+.bar-inner{display:flex;max-width:920px;margin:auto;align-items:center;justify-content:space-between;gap:8px}
+.brand{display:flex;align-items:center;gap:8px}
+.brand img{border-radius:8px}
+.bar button{border-color:#789092;background:#34484b;color:white;font-size:.84rem;min-height:36px;padding:5px 9px}
+.upload-picker{display:grid;gap:6px;padding:14px;border:1px dashed var(--steel);border-radius:12px;background:var(--ice)}
+.upload-picker input{width:100%;font-size:.87rem}
+.upload-picker input::file-selector-button{margin:4px 8px 4px 0;padding:7px 9px;border:1px solid var(--line);border-radius:7px;background:white;color:var(--dark)}
+.upload-list{list-style:none;margin:13px 0;padding:0;max-height:220px;overflow:auto}
+.upload-list:empty{display:none}
+.upload-list li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:3px 9px;padding:7px 1px;border-bottom:1px solid var(--line);font-size:.85rem;overflow-wrap:anywhere}
+.upload-list li p{grid-column:1/-1;margin:0}
+.upload-state{color:var(--muted);font-weight:650}
+.upload-state[data-error=true]{color:#9b271a}
+.upload-progress{display:block;width:100%;accent-color:var(--steel);margin-top:10px}
+@media(max-width:640px){
+  main{padding:16px 14px 35px}
+  .welcome{grid-template-columns:1fr;margin-top:8px;border-radius:20px}
+  .cover{min-height:0;padding:20px 14px 20px}
+  .cover img{width:97px;height:97px;margin-bottom:9px}
+  .cover p{margin-top:7px}
+  .access{padding:22px}
+  .bar{padding:6px 12px}
+  .brand{font-size:.85rem}
+  .brand img{width:36px;height:36px}
+}
+.folder-name{min-width:0;justify-content:flex-start;padding-left:0;text-align:left;overflow-wrap:anywhere;border:0;background:transparent;line-height:1.18}
+.folder-name:hover{text-decoration:underline}
+button.danger{color:#9b271a;border-color:#e2bfb9;background:#fff9f8}
+#dialog-body>.button,#dialog-body>button{margin:5px 6px 0 0}
+#drive-settings,#migration{padding:10px 0 12px;border-bottom:1px solid var(--line);margin-bottom:13px}
+#drive-settings summary,#migration summary{cursor:pointer;font-weight:650;font-size:.9rem}
+#drive-settings label,#migration label{margin-top:10px;font-size:.85rem}
+.access-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.access-actions button{font-size:.85rem;min-height:38px}
+#auth-form textarea{width:100%;min-height:70px;border:1px solid var(--line);border-radius:8px;padding:8px;resize:vertical;font:inherit}
+.access label.checkbox-row{display:flex;align-items:start;font-weight:500}
+#connect-google{width:100%}
